@@ -17,7 +17,7 @@
 
 ---
 
-Forca is a productivity app that blocks distractions and automatically enables focus mode when your meetings end. It runs in the background, detects when you're free, and starts blocking distracting websites and applications so you can focus on what matters.
+Forca is a productivity app that blocks distractions and enables focus mode when your meetings end. It runs in the background, detects when you're free, and blocks distracting websites and applications.
 
 **How it works:**
 
@@ -27,7 +27,7 @@ Forca is a productivity app that blocks distractions and automatically enables f
 4. The extension uses Chrome's declarativeNetRequest API or Firefox's blocking API to prevent access to those sites.
 5. When the focus zone ends, blocking stops automatically.
 
-No account required. No data leaves your machine unless you enable multi-device sync.
+No account required. Your focus data stays on your machine unless you enable calendar integration or multi-device sync.
 
 ---
 
@@ -48,7 +48,7 @@ No account required. No data leaves your machine unless you enable multi-device 
 | **System Tray** | Colored tray icons, quick controls, and notifications |
 | **Multi-Device Sync** | Firebase-powered sync across computers (optional) |
 | **Focus Streaks** | Consecutive day tracking with milestone rewards |
-| **Auto-Updater** | Seamless updates delivered via GitHub Releases |
+| **Auto-Updater** | Automatic updates from GitHub Releases |
 
 ---
 
@@ -125,9 +125,10 @@ The extension must remain installed and enabled for browser blocking to work.
 
 ## Privacy & Security
 
-Forca is designed to be privacy-first:
+Forca keeps your data local:
 
 - **All data stays local** by default. Focus zones, blocked sites, settings, and session history are stored on your machine using `electron-store`.
+- **Onboarding diagnostics are local only.** Anonymous onboarding funnel events are written to a JSONL file in Forca's user data directory and are never uploaded.
 - **No external services required.** Forca works fully offline. Calendar integration and multi-device sync are optional.
 - **Browser extension communicates locally.** The extension connects to the desktop app over a local WebSocket (`127.0.0.1:7432`). No external network requests are made by the extension.
 - **Calendar data** is fetched directly from your provider (Google Calendar or iCal) and processed locally. OAuth tokens are stripped before any optional sync upload.

@@ -3,8 +3,7 @@
   "version": "2.3.1",
   "description": "Forca — deep focus sessions with calendar integration and smart blocking",
   "author": {
-    "name": "3iiik",
-    "email": "your@email.com"
+    "name": "3iiik"
   },
   "main": "dist/main/main.js",
   "scripts": {

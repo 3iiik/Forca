@@ -46,7 +46,7 @@ const sections = [
     content: (
       <div>
         <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-          Forca does <strong className="text-foreground">not</strong> collect any personal data. The application runs entirely on your local machine. No data is transmitted to any server unless you explicitly choose to enable optional features:
+          Forca does <strong className="text-foreground">not</strong> collect personal data or send your data to any server. The application runs on your local machine, and nothing is transmitted externally unless you explicitly choose to enable optional features:
         </p>
         <ul className="space-y-2">
           {[

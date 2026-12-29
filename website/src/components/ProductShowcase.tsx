@@ -26,7 +26,7 @@ const features = [
   {
     icon: Icons.Lock,
     title: 'Privacy first',
-    description: 'Everything runs locally. No cloud, no accounts, no data collection. Fully open source under MIT License.',
+    description: 'Everything runs locally. No cloud, no accounts, no telemetry. Fully open source under MIT License.',
   },
   {
     icon: Icons.Monitor,

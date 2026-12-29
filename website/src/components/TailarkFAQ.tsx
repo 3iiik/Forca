@@ -4,7 +4,7 @@ const faqItems = [
   {
     id: 'item-1',
     question: 'Is Forca free?',
-    answer: 'Yes. Forca is completely free and open source under the MIT License. There are no paid plans, subscriptions, hidden costs, or premium features. The app, browser extensions, and all future updates are free forever.',
+    answer: 'Yes. Forca is free and open source under the MIT License. There are no paid plans, subscriptions, or premium features; the app and browser extensions are free.',
   },
   {
     id: 'item-2',
@@ -14,12 +14,12 @@ const faqItems = [
   {
     id: 'item-3',
     question: 'Does Forca require an account?',
-    answer: 'No. Forca is local-first. Everything runs on your machine with no cloud dependency. No account creation, no sign-up, no personal data sent to servers. Your focus data stays on your device.',
+    answer: 'No. Forca runs on your machine with no account or cloud service. Your focus data stays on your device.',
   },
   {
     id: 'item-4',
     question: 'Does my data leave my device?',
-    answer: 'No. Forca is designed to be privacy-first. All focus session data, zone configurations, and usage statistics are stored locally on your machine. The only network requests are for checking the latest version and syncing calendar events (if you enable calendar integration).',
+    answer: 'Not by default. All focus session data, zone configurations, usage statistics, and local onboarding diagnostics stay on your machine. The only network requests are for checking the latest version and, if you enable them, calendar integration or multi-device sync.',
   },
   {
     id: 'item-5',
@@ -29,12 +29,12 @@ const faqItems = [
   {
     id: 'item-6',
     question: 'Does Forca support Linux?',
-    answer: 'Yes! Forca fully supports Linux alongside Windows and macOS. The desktop app and all browser extensions work on Linux. Linux is a first-class platform — not an afterthought.',
+    answer: 'Yes. Forca supports Linux alongside Windows and macOS, with the desktop app and browser extensions working on all three.',
   },
   {
     id: 'item-7',
     question: 'How does Forca protect my privacy?',
-    answer: 'Forca is designed privacy-first. All data — focus sessions, zone configurations, usage stats — is stored locally on your device. No cloud sync, no accounts, no tracking. The only network requests are for checking version updates and optional calendar sync.',
+    answer: 'All data, including focus sessions, zone configurations, usage stats, and onboarding diagnostics, is stored locally on your device. No accounts and no external telemetry. The only network requests are for checking version updates, optional calendar sync, and optional multi-device sync.',
   },
   {
     id: 'item-8',

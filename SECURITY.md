@@ -4,14 +4,14 @@
 
 | Version | Supported |
 |---|---|
-| 1.x | ✅ |
-| < 1.0 | ❌ |
+| 2.x | Yes |
+| < 2.0 | No |
 
 ## Reporting a Vulnerability
 
-We take security seriously. If you discover a security vulnerability in Forca, please do **not** open a public issue.
+If you discover a security vulnerability in Forca, please do **not** open a public issue.
 
-Instead, send a private report to **security@forca.app** or reach out to the maintainers directly via GitHub Security Advisories.
+Report it privately through [GitHub Security Advisories](https://github.com/3iiik/Forca/security/advisories).
 
 Please include:
 
@@ -19,8 +19,6 @@ Please include:
 - Steps to reproduce
 - Affected versions
 - Any potential impact or exploit scenario
-
-You will receive a response within **48 hours**. We will keep you informed of the fix timeline and credit you in the release notes if desired.
 
 ## Preferred Languages
 

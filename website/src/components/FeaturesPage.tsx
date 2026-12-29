@@ -122,7 +122,7 @@ const highlights = [
     label: 'Privacy',
     title: 'Local-first architecture',
     description:
-      'Your data never leaves your computer. Forca stores everything locally with no cloud dependency. No accounts, no tracking, no data collection. Open source so you can verify.',
+      'Your data stays on your computer. Forca stores everything locally with no cloud dependency, no accounts, and no telemetry. Onboarding diagnostics are kept on your device only. Open source so you can verify.',
     items: [
       { text: 'Zero cloud dependencies', detail: 'All settings, zones, and scores stored locally with electron-store.' },
       { text: 'No account required', detail: 'Download, install, and start using immediately.' },
@@ -488,7 +488,7 @@ export function FeaturesPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { title: 'No telemetry', desc: 'Zero analytics, tracking, or data collection of any kind.' },
+                { title: 'No telemetry', desc: 'No data leaves your device. Onboarding diagnostics are stored locally only.' },
                 { title: 'No cloud dependency', desc: 'All data stored locally with electron-store. Works fully offline.' },
                 { title: 'No account required', desc: 'Download, install, and start using immediately.' },
                 { title: 'OAuth tokens stripped', desc: 'Calendar tokens are removed before any optional sync.' },

@@ -744,8 +744,8 @@ export function DocsPage() {
                 <ul className="space-y-1.5">
                   {[
                     'All settings, zones, and scores are stored locally using electron-store.',
-                    'No analytics, telemetry, or tracking of any kind.',
-                    'No data is sent to any server unless you explicitly enable optional sync.',
+                    'Onboarding diagnostics are recorded locally only and never leave your device.',
+                    'No data is sent to any server unless you enable calendar integration or optional sync.',
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <EyeOff className="w-4 h-4 shrink-0 mt-0.5 text-accent" />
@@ -838,7 +838,7 @@ export function DocsPage() {
                     q: 'Is my data private?',
                     a: (
                       <>
-                        Yes. All data is stored locally on your computer. No data is sent to any server. Forca is open source, so you can verify this yourself. See our{' '}
+                        Yes. All data, including onboarding diagnostics, is stored locally on your computer. Nothing is sent to a server unless you enable calendar integration or optional sync. Forca is open source, so you can verify this yourself. See our{' '}
                         <a href={import.meta.env.BASE_URL + 'privacy/'} className="text-accent hover:text-accent-hover underline underline-offset-2">privacy page</a> for details.
                       </>
                     ),
