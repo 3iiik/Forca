@@ -1,10 +1,6 @@
 console.log('[Forca] background script loaded');
 
-// ---------------------------------------------------------------------------
-// Helpers: handle chrome vs firefox API differences
-// ---------------------------------------------------------------------------
 const DNR = chrome.declarativeNetRequest;
-
 function removeAllDynamicRules() {
   return new Promise((resolve, reject) => {
     DNR.getDynamicRules((existing) => {
@@ -27,9 +23,6 @@ function addDynamicRules(rules) {
   });
 }
 
-// ---------------------------------------------------------------------------
-// State
-// ---------------------------------------------------------------------------
 let ws = null;
 let reconnectAttempts = 0;
 const RECONNECT_INTERVAL = 2000;
@@ -37,10 +30,6 @@ const MAX_RECONNECT_INTERVAL = 30000;
 let ruleIdCounter = 1;
 let zoneInfo = { status: 'idle', zoneName: '', sites: [], remaining: 0, startedAt: null };
 let retryTimer = null;
-
-// ---------------------------------------------------------------------------
-// WebSocket
-// ---------------------------------------------------------------------------
 function connect() {
   if (ws) {
     try { ws.close(); } catch (e) {}
@@ -106,9 +95,6 @@ function startReconnectWatcher() {
   connect();
 }
 
-// ---------------------------------------------------------------------------
-// Message handling
-// ---------------------------------------------------------------------------
 function handleMessage(msg) {
   switch (msg.type) {
     case 'handshake:ack':
@@ -160,9 +146,6 @@ function handleMessage(msg) {
   }
 }
 
-// ---------------------------------------------------------------------------
-// DNR rule management
-// ---------------------------------------------------------------------------
 function installBlockRules(sites) {
   if (!sites || sites.length === 0) return Promise.resolve();
 
@@ -216,9 +199,6 @@ function installBlockRules(sites) {
   return removeAllDynamicRules().then(() => addDynamicRules(rules));
 }
 
-// ---------------------------------------------------------------------------
-// Close all open blocked-page tabs
-// ---------------------------------------------------------------------------
 function closeBlockedTabs() {
   chrome.tabs.query({}, (tabs) => {
     if (chrome.runtime.lastError) {
@@ -235,9 +215,6 @@ function closeBlockedTabs() {
   });
 }
 
-// ---------------------------------------------------------------------------
-// Remaining-time ticking & tab events
-// ---------------------------------------------------------------------------
 function updateRemainingOnBlockedPages() {
   if (zoneInfo.status === 'active' && zoneInfo.startedAt) {
     const elapsed = Math.floor((Date.now() - zoneInfo.startedAt) / 1000);
@@ -255,9 +232,6 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   }
 });
 
-// ---------------------------------------------------------------------------
-// Messages from popup / blocked page
-// ---------------------------------------------------------------------------
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === 'reconnect') {
     startReconnectWatcher();

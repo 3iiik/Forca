@@ -4,15 +4,15 @@ const path = require('path');
 const fs = require('fs');
 
 function main() {
-  console.log('🔧 Forca Development Setup\n');
+  console.log('Forca development setup\n');
 
   // Check if node_modules exists
   if (!fs.existsSync(path.join(__dirname, '..', 'node_modules'))) {
-    console.log('📦 Installing dependencies...');
+    console.log('Installing dependencies...');
     execSync('npm install', { cwd: path.join(__dirname, '..'), stdio: 'inherit' });
   }
 
-  // Create placeholder assets if they don't exist
+  // Create local dev icons and ambient sounds if missing
   const assetsDir = path.join(__dirname, '..', 'assets');
   const iconsDir = path.join(assetsDir, 'icons');
   const soundsDir = path.join(assetsDir, 'sounds');
@@ -23,7 +23,7 @@ function main() {
   // Generate a simple 16x16 PNG icon
   const iconPath = path.join(iconsDir, 'icon.png');
   if (!fs.existsSync(iconPath)) {
-    console.log('🖼  Creating placeholder icon...');
+    console.log('Creating placeholder icon...');
     // Simple 16x16 PNG (minimal valid PNG)
     const png = Buffer.from([
       0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, // PNG signature
@@ -52,13 +52,13 @@ function main() {
   for (const sound of sounds) {
     const soundPath = path.join(publicSoundsDir, `${sound}.wav`);
     if (!fs.existsSync(soundPath)) {
-      console.log(`🎵 Generating ${sound}.wav...`);
+      console.log(`Generating ${sound}.wav...`);
       require('./generate-sounds');
       break;
     }
   }
 
-  console.log('\n✅ Setup complete!');
+  console.log('\nSetup complete.');
   console.log('\nRun: npm run dev        (start development)');
   console.log('Run: npm run build      (build for production)');
   console.log('Run: npm start          (start built app)\n');
